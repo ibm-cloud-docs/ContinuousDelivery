@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-29"
+lastupdated: "2026-11-10"
 
 keywords: endpoints, authentication, IBM Cloud Public
 
@@ -145,15 +145,8 @@ The following table lists the Toolchain platform endpoints that do not require a
 | `https://otc-api.[region].devops.cloud.ibm.com/status` | Get the status of the service component |
 | `https://otc-api.[region].devops.cloud.ibm.com/version` | Get the build version of the service component |
 | `https://otc-status.[region].devops.cloud.ibm.com/clusterhealth` | Get the cluster health check status for service component |
-| `https://otc-status.[region].devops.cloud.ibm.com/dependencies` | Get the otc dependency status |
-| `https://otc-status.[region].devops.cloud.ibm.com/monitoring/cache/current/{service}` | Get the cached status of the service component |
-| `https://otc-status.[region].devops.cloud.ibm.com/monitoring/cache/latestFailure/{service}` | Get the latest failure of the service component |
-| `https://otc-status.[region].devops.cloud.ibm.com/monitoring/service` | Get the list of services |
-| `https://otc-status.[region].devops.cloud.ibm.com/monitoring/status` | Get the list of monitored services |
 | `https://otc-status.[region].devops.cloud.ibm.com/status` | Get the status of the service component |
 | `https://otc-status.[region].devops.cloud.ibm.com/version` | Get the build version of the service component |
-| `https://otc-status.[region].devops.cloud.ibm.com/versioncheck` | Get the versions of all apps in the clusters |
-| `https://otc-status.[region].devops.cloud.ibm.com/versioncheck/info` | Get information about the cluster version |
 | `https://otc-ui.[region].devops.cloud.ibm.com/status` | Get the status of the service component |
 | `https://otc-ui.[region].devops.cloud.ibm.com/version` | Get the build version of the service component |
 | `https://otc-webhook-manager.[region].devops.cloud.ibm.com/status` | Get the status of the service component |
