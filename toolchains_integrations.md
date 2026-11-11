@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-11-11"
 
 keywords: tool integrations, IBM Cloud Public, App Configuration, Artifactory, Bitbucket, Delivery Pipeline, Delivery Pipeline Private Worker, Event Notifications, Git Repos and Issue Tracking, GitHub, GitLab, HashiCorp Vault, Jenkins, JIRA, IBM Key Protect, IBM Secrets Manager, Nexus, Custom Tool, PagerDuty, Rational Team Concert, Sauce Labs, Security and Compliance Center, Slack, SonarQube
 
@@ -20,6 +20,9 @@ subcollection: ContinuousDelivery
 
 Add, update, and delete tool integrations in IBM Cloud toolchains by using the console, API, or Terraform to support development, deployment, and operations tasks.
 {: shortdesc}
+
+A toolchain can contain a maximum of 150 tool integrations (bindings). For more information about limits, see [Plan limitations and usage](/docs/ContinuousDelivery?topic=ContinuousDelivery-limitations_usage#toolchain_limitations).
+{: note}
 
 ## Understanding tool integrations with {{site.data.keyword.cloud_notm}} for Financial Services
 {: #financial_services_validated}

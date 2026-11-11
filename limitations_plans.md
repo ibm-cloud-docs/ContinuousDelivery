@@ -2,9 +2,9 @@
 
 copyright:
   years: 2016, 2026
-lastupdated: "2026-09-25"
+lastupdated: "2026-11-11"
 
-keywords: users of a service instance, authorized users, pipeline usage, Git Repos and Issue Tracking limitations, consolidated billing
+keywords: users of a service instance, authorized users, pipeline usage, Git Repos and Issue Tracking limitations, consolidated billing, toolchain limitations, toolchain limits
 
 subcollection: ContinuousDelivery
 
@@ -260,6 +260,14 @@ After you upgrade the plan, you must restage your app:
    --service-plan-id <plan_id>
    ```
    {: codeblock}
+
+## Toolchain limitations
+{: #toolchain_limitations}
+
+Review the following limitations for toolchains and tool integrations:
+
+* **Toolchains per resource group**: A maximum of 200 toolchains can be created in a single resource group. If you require more toolchains, you can create additional [resource groups](https://cloud.ibm.com/account/resource-groups){: external} to organize and manage them.
+* **Tool integrations per toolchain**: A maximum of 150 tool integrations (bindings) can be added to a single toolchain.
 
 ## Delivery pipeline usage
 {: #pipeline_usage}
