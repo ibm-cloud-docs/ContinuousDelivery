@@ -109,3 +109,16 @@ When you use Terraform to manage resources such as {{site.data.keyword.contdeliv
 If you circumvent Terraform by directly changing resources, you might cause [resource drift](https://developer.hashicorp.com/terraform/tutorials/state/resource-drift){: external}, a situation in which the states of your actual resources on {{site.data.keyword.cloud_notm}} deviate from the definition of the resources in Terraform. The next time that you apply the Terraform configuration, Terraform attempts to update your resources to align them with the Terraform configuration. This action might lead to unintended consequences, such as reverting changes or deleting and then re-creating resources.
 
 For more information about resource drift, see [Manage Resource Drift](https://developer.hashicorp.com/terraform/tutorials/state/resource-drift){: external}.
+
+
+## What are the limits for toolchains and tool integrations?
+{: #toolchain_limits}
+{: faq}
+{: support}
+
+The following limits apply to toolchains and tool integrations:
+
+* You can create a maximum of 200 toolchains in a single resource group. If you require more toolchains, you can create additional [resource groups](https://cloud.ibm.com/account/resource-groups){: external} to organize and manage them.
+* You can add a maximum of 150 tool integrations (bindings) to a single toolchain.
+
+For more information about limitations, see [Plan limitations and usage](/docs/ContinuousDelivery?topic=ContinuousDelivery-limitations_usage#toolchain_limitations).

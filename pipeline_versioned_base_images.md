@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-10-08"
+lastupdated: "2026-10-30"
 
 keywords: pipeline versioned base image, image version, pipeline job
 
@@ -64,6 +64,7 @@ Images are available on the IBM Cloud Container Registry. To list these hosted i
 
 | Base image version | IBM Cloud Container Registry version |Creation date|sha256 value|
 | -------------------- | -------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.88| `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.88`|2026-10-23|sha256:c31203770038f2677d9f994828a46f5f0a9d4803a22e1ed84707b979cce706a6|
 | 3.87| `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.87`|2026-10-05|sha256:dadf3f656f50497d2a45182dcbd96c66aa993473bfb427cf5819ae1f476a762e|
 | 3.86| `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.86`|2026-09-01|sha256:f60bd8395ba7e231e38dc17852612cee0577777f57ef9185d85811ad7866e154|
 | 3.85| `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.85`|2026-08-17|sha256:4fa1a77a8b12636308a0702b9ded98c7cf6237ee6948a70099a16541f6997480|
@@ -150,6 +151,7 @@ Images are available on the IBM Cloud Container Registry. To list these hosted i
 | 3.2 | `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.2`|2021-09-02|sha256:d59863621d3ba1b9bd47f76950c751e842405f9c303d0d4d4298d964b664ee85|
 | 3.1 | `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.1`|2021-06-10|sha256:c2468d28f15fa6970f13510c01477326f91a043881c2b4cd8f2b1ff8ed8c22a1|
 | 3.0 | `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.0`|2021-04-07|sha256:42318979f165cc1ffd4d707022ceb5461360a9b6cd1216bc0c63391bdd042726|
+| 2.100 | `icr.io/continuous-delivery/pipeline/pipeline-base-image:2.100`|2026-10-23|sha256:89874b399b3ffdf4e89b0a4ae1dd4337dc0dd041bc6126b90ab73b4160423323|
 | 2.99 | `icr.io/continuous-delivery/pipeline/pipeline-base-image:2.99`|2026-10-05|sha256:f4974f8f28bd8931e362c6b5fed4d32287092f91dc99678fdca383754d946f21|
 | 2.98 | `icr.io/continuous-delivery/pipeline/pipeline-base-image:2.98`|2026-09-01|sha256:6036a3e8c018cff8814b949dfc93affe508124bb4fe93acc691797d5d1e3fc9e|
 | 2.97 | `icr.io/continuous-delivery/pipeline/pipeline-base-image:2.97`|2026-08-17|sha256:0be422facff77466f9cc23629396a547d5eac77f9f5e639f2eff5ac9b9f2dc37|
@@ -254,6 +256,181 @@ The following available image versions are listed in descending order, starting 
 
 The version of `yq` that is preinstalled in the images corresponds to the yq tool created by [Mike Farah](https://github.com/mikefarah/yq){: external}.
 {: tip}
+
+### Version 3.88
+{: #version_3_88}
+
+| IBM Cloud Container Registry version |sha256 value|
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.88`|sha256:c31203770038f2677d9f994828a46f5f0a9d4803a22e1ed84707b979cce706a6|
+
+This is based on `ubi9`.
+{: important}
+
+To view the contents of version 3.88, from the running image, type `default_versions.sh`. The `3.x` branch provides images with the current tool versions. The current Java&trade; version is Java&trade; 21. Node.js no longer uses `nvm` to manage different node.js versions. It provides the current LTS version of Node.js at the time that it was built.
+
+This image also contains the Terraform command-line interface (CLI).
+
+The {{site.data.keyword.cloud_notm}} CLI provides code risk analysis commands. You can use the {{site.data.keyword.cloud_notm}} CLI to analyze your code for vulnerabilities and compliance with certain rules. Code Risk Analyzer is available in all {{site.data.keyword.cloud_notm}} regions where toolchains are supported. For more information about Code Risk Analyzer, see [Code Risk Analyzer documentation](/docs/ContinuousDelivery?topic=ContinuousDelivery-cra-cli-plugin).
+{: tip}
+
+The `cf` cli version has been updated to `v8.x`.
+{: important}
+
+This image provides a `helm4` executable that you can use to test your helm workflow. In the future, this will be the only helm available version. For now, `helm` still defaults to the latest version in the `3.x` branch.
+{: important}
+
+This image includes the following tools:
+
+```text
+# node
+v24.22.1
+
+# npm
+11.19.1
+
+# jq
+jq-1.8.2
+
+# yq
+yq (https://github.com/mikefarah/yq/) version v4.54.1
+
+# kubectl
+v1.34.12
+
+# buildctl
+buildctl github.com/moby/buildkit v0.34.1 f5b59a1f2fb25a0cb7072c398cab9aed7835da4e
+
+# helm
+v3.22.1+gd6c1a0e
+
+# helm4
+v4.3.1+gc0d08d0
+
+# ibmcloud
+ibmcloud 2.48.1 (38ea1e00d-2026-10-21T16:03:06+00:00)
+Copyright IBM Corp. 2014, 2026
+
+# ibmcloud plugins
+Listing installed plug-ins...
+
+Plugin Name                                     Version   Status             Private endpoints supported   
+cloud-internet-services[cis]                    1.21.0                       true
+cloud-logs[logs]                                0.6.0                        true
+cloud-object-storage                            1.11.1                       true
+code-engine[ce]                                 1.64.0                       true
+container-registry[cr]                          1.4.2                        true
+container-service[kubernetes-service/ks]        1.0.896                      true
+cra                                             2.8.5                        true
+doi                                             0.6.0                        true
+schematics[sch]                                 1.12.32                      true
+secrets-manager[sm]                             2.0.20                       true
+sl                                              1.5.10                       false
+vpc-infrastructure[infrastructure-service/is]   17.2.0                       true
+
+
+# ibmcloud dev
+3.5.9
+
+# java
+openjdk version "21.0.12.1" 2026-08-18 LTS
+IBM Semeru Runtime Open Edition 21.0.12.15 (build 21.0.12.1+1-LTS)
+Eclipse OpenJ9 VM 21.0.12.15 (build 21.0.12.1+1-openj9-0.61.0, JRE 21 Linux amd64-64-Bit Compressed References 20260818_887 (JIT enabled, AOT enabled)
+OpenJ9   - a1daf225f5
+OMR      - ebd02d912
+JCL      - 2e01e904eaf based on jdk-21.0.12.1+1)
+
+# ant
+Apache Ant(TM) version 1.10.18 compiled on September 3 2026
+
+# mvn
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: /opt/IBM/maven
+Java version: 21.0.12.1, vendor: IBM Corporation, runtime: /usr/local/jdk21
+Default locale: en, platform encoding: UTF-8, time zone: GMT
+OS name: "linux", version: "6.8.0-142-generic", arch: "amd64", family: "unix"
+
+# gradle
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 9.8.2
+------------------------------------------------------------
+
+Build time:    2026-10-19 16:29:26 UTC
+Revision:      8de7bcf76e785507ad92f0741ab9235a430c95e6
+
+Kotlin:        2.4.10
+Groovy:        4.0.33
+Ant:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026
+Launcher JVM:  21.0.12.1 (Eclipse OpenJ9 21.0.12.1+1-openj9-0.61.0)
+Daemon JVM:    /usr/local/jdk21 (no Daemon JVM specified, using current Java home)
+OS:            Linux 6.8.0-142-generic amd64
+
+
+# oc
+4.20.10
+
+# zip
+Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.
+This is Zip 3.0 (July 5th 2008), by Info-ZIP.
+
+# unzip
+UnZip 6.00 of 20 April 2009, by Info-ZIP.  Maintained by C. Spieler.  Send
+
+# git
+git version 2.52.0
+
+# curl
+curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.8 zlib/1.2.11 nghttp2/1.43.0
+
+# wget
+GNU Wget 1.21.1 built on linux-gnu.
+
+# openssl
+OpenSSL 3.5.8 25 Aug 2026 (Library: OpenSSL 3.5.8 25 Aug 2026)
+
+# make
+GNU Make 4.3
+
+# docker
+29.9.2
+
+# dc --version
+dc (GNU bc 1.07.1) 1.4.1
+
+# ed --version
+GNU ed 1.14.2
+
+# skopeo
+skopeo version 1.22.2 commit: 3b5b519133681db9c74c7457966dec0de32e8c62
+
+# calicoctl
+v3.28.5
+
+# terraform
+Terraform v1.17.0
+on linux_amd64
+
+# cosign
+v3.1.4
+
+# tkn
+0.46.2
+
+# cf
+cf8 version 8.19.0+68656b2.2026-08-28
+```
+{: screen}
 
 ### Version 3.87
 {: #version_3_87}
@@ -13564,6 +13741,177 @@ dc (GNU bc 1.07.1) 1.4.1
 
 # ed --version
 GNU ed 1.14.2
+```
+{: screen}
+
+### Version 2.100
+{: #version_2_100}
+
+| IBM Cloud Container Registry version |sha256 value|
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icr.io/continuous-delivery/pipeline/pipeline-base-image:2.100`| sha256:89874b399b3ffdf4e89b0a4ae1dd4337dc0dd041bc6126b90ab73b4160423323|
+
+To view the contents of version 2.100 from the running image, type `default_versions.sh`.
+
+The {{site.data.keyword.cloud_notm}} CLI provides code risk analysis commands. You can use the {{site.data.keyword.cloud_notm}} CLI to analyze your code for vulnerabilities and compliance with certain rules. Code Risk Analyzer is available in all {{site.data.keyword.cloud_notm}} regions where toolchains are supported. For more information about Code Risk Analyzer, see [Code Risk Analyzer documentation](/docs/ContinuousDelivery?topic=ContinuousDelivery-cra-cli-plugin).
+{: tip}
+
+This is based on Ubuntu 22.04.
+
+It provides the latest LTS version for node.js at the time it was built. The `nvm` executable has been removed from 2.x images.
+
+This image provides a `helm4` executable that you can use to test your helm workflow. In the future, this will be the only helm available version. For now, `helm` still defaults to the latest version in the `3.x` branch.
+{: important}
+
+The `cf` cli version has been updated to `v8.x`.
+{: important}
+
+This image includes the following tools:
+
+```text
+# node
+v24.22.1
+
+# npm
+11.19.1
+
+# jq
+jq-1.8.2
+
+# yq
+yq (https://github.com/mikefarah/yq/) version v4.54.1
+
+# kubectl
+v1.34.12
+
+# buildctl
+buildctl github.com/moby/buildkit v0.34.1 f5b59a1f2fb25a0cb7072c398cab9aed7835da4e
+
+# helm
+v3.22.1+gd6c1a0e
+
+# helm4
+v4.3.1+gc0d08d0
+
+# ibmcloud
+ibmcloud 2.48.1 (38ea1e00d-2026-10-21T16:03:06+00:00)
+Copyright IBM Corp. 2014, 2026
+
+# ibmcloud plugins
+Listing installed plug-ins...
+
+Plugin Name                                     Version   Status             Private endpoints supported   
+cloud-internet-services[cis]                    1.21.0                       true
+cloud-logs[logs]                                0.6.0                        true
+cloud-object-storage                            1.11.1                       true
+code-engine[ce]                                 1.64.0                       true
+container-registry[cr]                          1.4.2                        true
+container-service[kubernetes-service/ks]        1.0.896                      true
+cra                                             2.8.5                        true
+doi                                             0.6.0                        true
+schematics[sch]                                 1.12.32                      true
+secrets-manager[sm]                             2.0.20                       true
+sl                                              1.5.10                       false
+vpc-infrastructure[infrastructure-service/is]   17.2.0                       true
+
+
+# ibmcloud dev
+3.5.9
+
+# java
+openjdk version "11.0.32.1" 2026-08-18
+IBM Semeru Runtime Open Edition 11.0.32.15 (build 11.0.32.1+1)
+Eclipse OpenJ9 VM 11.0.32.15 (build 11.0.32.1+1-openj9-0.61.0, JRE 11 Linux amd64-64-Bit Compressed References 20260909_1849 (JIT enabled, AOT enabled)
+OpenJ9   - a1daf225f5
+OMR      - ebd02d912
+JCL      - 733987ec2c based on jdk-11.0.32.1+1)
+
+# ant
+Apache Ant(TM) version 1.10.18 compiled on September 3 2026
+
+# mvn
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: /opt/IBM/maven
+Java version: 11.0.32.1, vendor: IBM Corporation, runtime: /usr/local/jdk11
+Default locale: en, platform encoding: UTF-8, time zone: GMT
+OS name: "linux", version: "6.8.0-142-generic", arch: "amd64", family: "unix"
+
+# gradle
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+
+------------------------------------------------------------
+Gradle 9.8.2
+------------------------------------------------------------
+
+Build time:    2026-10-19 16:29:26 UTC
+Revision:      8de7bcf76e785507ad92f0741ab9235a430c95e6
+
+Kotlin:        2.4.10
+Groovy:        4.0.33
+Ant:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026
+Launcher JVM:  11.0.32.1 (Eclipse OpenJ9 11.0.32.1+1-openj9-0.61.0)
+Daemon JVM:    /usr/local/jdk11 (no Daemon JVM specified, using current Java home)
+OS:            Linux 6.8.0-142-generic amd64
+
+
+# oc
+4.20.10
+
+# zip
+Copyright (c) 1990-2008 Info-ZIP - Type 'zip "-L"' for software license.
+This is Zip 3.0 (July 5th 2008), by Info-ZIP.
+
+# unzip
+UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.
+
+# git
+git version 2.56.0
+
+# curl
+curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.20
+
+# wget
+GNU Wget 1.21.2 built on linux-gnu.
+
+# openssl
+OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)
+
+# make
+GNU Make 4.3
+
+# docker
+29.9.2
+
+# dc --version
+dc (GNU bc 1.07.1) 1.4.1
+
+# ed --version
+GNU ed 1.18
+
+# calicoctl
+v3.28.5
+
+# terraform
+Terraform v1.17.0
+on linux_amd64
+
+# cosign
+v3.1.4
+
+# tkn
+0.46.2
+
+# cf
+cf8 version 8.19.0+68656b2.2026-08-28
 ```
 {: screen}
 

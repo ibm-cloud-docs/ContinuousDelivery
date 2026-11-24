@@ -2,7 +2,7 @@
 
 copyright: 
   years: 2015, 2026
-lastupdated: "2026-09-07"
+lastupdated: "2026-11-11"
 
 keywords: set of tool integrations, toolchains, templates, collective power of a toolchain, IBM Cloud, IAM
 
@@ -26,6 +26,9 @@ A *toolchain* is a set of tool integrations that support development, deployment
 Open toolchains are available on {{site.data.keyword.cloud}}. You can create a toolchain in several ways: use a template to create a toolchain, create a toolchain for an app, create a toolchain by using HTTP APIs or SDKs, or create a toolchain by using Terraform.
 
 Each toolchain is associated with a specific resource group. Any user that has Identity and Access Management (IAM) Viewer permission for the toolchain resource or the resource group that contains it can access the toolchain. For more information about access control for toolchains in resource groups, see [Managing user access to toolchains in resource groups](/docs/ContinuousDelivery?topic=ContinuousDelivery-toolchains-iam-security).
+
+A resource group can contain a maximum of 200 toolchains. If you need to create more toolchains, you can create additional [resource groups](https://cloud.ibm.com/account/resource-groups){: external}. For more information about limits, see [Plan limitations and usage](/docs/ContinuousDelivery?topic=ContinuousDelivery-limitations_usage#toolchain_limitations).
+{: note}
 
 On {{site.data.keyword.cloud_notm}} Public, depending on the template or toolchain that you use, the toolchain might include a GitHub or Git repository (repo) that is populated with app starter code and a preconfigured delivery pipeline. When you push changes to the toolchain's repo, the delivery pipeline automatically builds and deploys the app to {{site.data.keyword.cloud_notm}}.
 
