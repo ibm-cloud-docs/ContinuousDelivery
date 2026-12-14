@@ -2,7 +2,7 @@
 
 copyright:
   years: 2015, 2026
-lastupdated: "2026-10-13"
+lastupdated: "2026-12-14"
 
 keywords: troubleshoot, GitHub integration, GitHub App, Git Repos and Issue Tracking integration, GitLab project, tool integrations
 
@@ -234,6 +234,30 @@ Although you can use other methods to resolve this error, these methods are not 
 * Change `repo_url` to a repo that is created when you apply your Terraform again. Changing a Terraform resource after the initial creation to avoid errors during subsequent updates is an anti-pattern. This method also leaves the previously created repos intact, but no longer bound to the toolchain.
 * Change `type` to `existing`, and then apply your Terraform again. Changing a Terraform resource after the initial creation to avoid errors during subsequent updates is an anti-pattern.
 * Manually delete the target repo, and then apply your Terraform again. Manual changes between otherwise automated Terraform operations are not recommended. If you delete the repo, the deletion cannot be undone, and can cause permanent data loss.
+
+## Why am I getting the error that my project is read only and subject to deletion?
+{: #troubleshoot-cd-readonly-deletion-warning}
+{: troubleshoot}
+
+This message appears when the number of authorized users in your {{site.data.keyword.contdelivery_short}} Lite instance exceeds the plan limit.
+
+You receive the following error message on your GitLab project:
+{: tsSymptoms}
+
+`Your project is now read only and is subject to deletion. If you are on an IBM Cloud Continuous Delivery Lite plan, please upgrade the plan or reduce authorized users by navigating to your Continuous Delivery instance.`
+
+Users may continue to be counted toward the authorized user limit if they still exist as members of associated GitLab groups or projects, even if they have been removed from the {{site.data.keyword.contdelivery_short}} authorized users list.
+{: tsCauses}
+
+Complete the following steps to resolve this issue:
+{: tsResolve}
+
+1. Remove the excess users from all associated GitLab project and group memberships.
+1. Remove the same users from the {{site.data.keyword.contdelivery_short}} Authorized Users list.
+1. Verify that the authorized user count is within the Lite plan limit.
+1. Perform a Git commit and push (a push to a test branch is sufficient) to refresh the repository state.
+
+Once the user count is reduced and repository activity occurs, the read-only warning should be cleared and the project should return to normal operation.
 
 ## Why is my GitHub App integration failing with a "GitHub App is not installed" error?
 {: #troubleshoot-github-app-not-installed}
