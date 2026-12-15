@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-09-25"
+lastupdated: "2026-12-14"
 
 keywords: deployment strategies, toolchain, CD, automate, automation, continuous delivery, continuous integration, DevOps, IBM Cloud
 
@@ -247,7 +247,5 @@ If you want to remove the sample app that is running on {{site.data.keyword.code
 
 ## Looking for help?
 {: #cd-codeengine-tutorial-help}
-
-{{site.data.keyword.cloud_notm}}'s AI assistant, which is powered by {{site.data.keyword.IBM_notm}}'s watsonx, is designed to help you learn about working in {{site.data.keyword.cloud_notm}} and building solutions with the catalog of available products and services. See [Getting help from the AI assistant](/docs/overview?topic=overview-ask-ai-assistant).
 
 For more support options, see [Getting help and support for {{site.data.keyword.contdelivery_short}}](/docs/ContinuousDelivery?topic=ContinuousDelivery-help-and-support).
